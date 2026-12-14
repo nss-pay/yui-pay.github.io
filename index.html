@@ -1,0 +1,189 @@
+# yui-pay.github.io
+YUI Payment
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAYMENT｜銀行轉帳</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f3dbc2 url('background.jpg') center center / cover no-repeat fixed;
+  color: #594033;
+}
+
+.container {
+  width: 90%;
+  max-width: 400px;
+  margin: auto;
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 26px;
+  letter-spacing: 6px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.card {
+  background: rgba(255, 250, 244, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 8px 30px rgba(100,70,40,0.08);
+}
+
+.label {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #967c68;
+  margin-top: 14px;
+  margin-bottom: 6px;
+}
+
+.value {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.account {
+  font-size: 25px;
+  letter-spacing: 1px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.small-button {
+  background: #ead8c6;
+  color: #594033;
+  padding: 8px 16px;
+}
+
+.copy-button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 15px;
+  background: #89664e;
+  color: white;
+  letter-spacing: 2px;
+}
+
+#message {
+  text-align: center;
+  font-size: 12px;
+  min-height: 15px;
+  margin-top: 10px;
+  color: #89664e;
+}
+
+.footer {
+  text-align: center;
+  font-size: 12px;
+  line-height: 2;
+  margin-top: 38vh;
+  padding: 12px;
+  background: rgba(255,250,244,0.7);
+  border-radius: 15px;
+}
+
+.heart {
+  font-size: 22px;
+  color: #89664e;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>PAYMENT</h1>
+    <div class="subtitle">銀行轉帳付款</div>
+  </div>
+
+  <div class="card">
+
+    <div class="label">收款銀行 / BANK</div>
+    <div class="value">玉山銀行</div>
+
+    <div class="label">銀行代碼 / BANK CODE</div>
+    <div class="row">
+      <div class="value">808</div>
+      <button class="small-button"
+        onclick="copyText('808')">複製</button>
+    </div>
+
+    <div class="label">收款戶名 / ACCOUNT NAME</div>
+    <div class="value">張O瑀</div>
+
+    <div class="label">收款帳號 / ACCOUNT</div>
+    <div class="value account">0495940030246</div>
+
+    <button class="copy-button"
+      onclick="copyText('0495940030246')">
+      複製收款帳號
+    </button>
+
+    <div id="message" role="status"></div>
+
+  </div>
+
+  <div class="footer">
+    請開啟銀行 App 完成轉帳<br>
+    付款完成後請出示交易明細<br>
+    <span class="heart">♡</span><br>
+    THANK YOU
+  </div>
+
+</div>
+
+<script>
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    document.getElementById('message').innerText =
+      '✓ 已成功複製 ' + text;
+  } catch (error) {
+    document.getElementById('message').innerText =
+      '請長按號碼手動複製';
+  }
+}
+</script>
+
+</body>
+</html>
